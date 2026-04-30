@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>首爾 do 臉｜2026 變美計畫</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Noto Sans TC', sans-serif; background-color: #fff9f9; }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+        .glass-nav { background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(15px); }
+        .timeline-line::before { content: ""; position: absolute; left: 8px; top: 0; bottom: 0; width: 2px; background: #ffe4e6; }
+        .pikmin-badge { background: #dcfce7; color: #15803d; border: 1px solid #bbf7d0; }
+        .do-face-badge { background: #fee2e2; color: #b91c1c; border: 1px solid #fecaca; }
+    </style>
+</head>
+<body class="text-slate-700 leading-relaxed">
+
+    <!-- 頂部標題與狀態 -->
+    <header class="p-8 pt-12 text-center space-y-3">
+        <h1 class="text-4xl font-black tracking-tighter text-rose-500">首爾 do 臉</h1>
+        <p class="text-slate-400 font-medium text-sm tracking-widest uppercase">Pikmin • Accor • Aesthetic Journey</p>
+        <div class="flex justify-center gap-2 pt-2">
+            <span class="px-4 py-1 bg-white border border-rose-100 text-rose-500 rounded-full text-xs font-bold shadow-sm">5/18 - 5/24</span>
+            <span class="px-4 py-1 bg-white border border-rose-100 text-rose-500 rounded-full text-xs font-bold shadow-sm">Seoul • Suwon</span>
+        </div>
+    </header>
+
+    <!-- 手機導覽列 -->
+    <nav class="sticky top-0 z-50 glass-nav border-b border-rose-50 px-4 shadow-sm">
+        <div class="flex justify-between max-w-md mx-auto overflow-x-auto py-3 no-scrollbar">
+            <button onclick="showTab('summary')" class="nav-btn text-rose-500 font-bold px-4 py-1 text-sm whitespace-nowrap">旅程總覽</button>
+            <button onclick="showTab('itinerary')" class="nav-btn text-slate-400 px-4 py-1 text-sm whitespace-nowrap">Do臉動線</button>
+            <button onclick="showTab('food')" class="nav-btn text-slate-400 px-4 py-1 text-sm whitespace-nowrap">美食補給</button>
+            <button onclick="showTab('stays')" class="nav-btn text-slate-400 px-4 py-1 text-sm whitespace-nowrap">雅高刷房</button>
+        </div>
+    </nav>
+
+    <main class="max-w-md mx-auto p-6 pb-32">
+        
+        <!-- 區塊一：總覽與預算 -->
+        <section id="summary" class="tab-content active space-y-6">
+            <div class="bg-white rounded-3xl p-6 shadow-sm border border-rose-50">
+                <h3 class="font-bold text-lg mb-4 text-slate-800 flex items-center gap-2">
+                    📊 預算預估 (NTD)
+                </h3>
+                <canvas id="costChart"></canvas>
+            </div>
+            
+            <div class="grid grid-cols-2 gap-4">
+                <div class="bg-white p-5 rounded-3xl border border-rose-100 shadow-sm">
+                    <p class="text-[10px] text-rose-400 font-bold mb-1 uppercase tracking-wider">Accor Stays</p>
+                    <p class="text-2xl font-black text-rose-600">6 <span class="text-xs font-normal">Nights</span></p>
+                </div>
+                <div class="bg-white p-5 rounded-3xl border border-green-100 shadow-sm">
+                    <p class="text-[10px] text-green-500 font-bold mb-1 uppercase tracking-wider">Pikmin Flora</p>
+                    <p class="text-2xl font-black text-green-600">玫瑰 <span class="text-xs font-normal">Season</span></p>
+                </div>
+            </div>
+
+            <div class="bg-rose-50 p-6 rounded-3xl border border-rose-100">
+                <h4 class="font-bold text-rose-800 mb-2 flex items-center gap-2">💡 行前 Check!</h4>
+                <ul class="text-sm text-rose-700 space-y-2 list-disc pl-4">
+                    <li>15:30 抵達桃機 T1（酷航 TR872）</li>
+                    <li>HSBC 旅人卡刷機票 + Lounge</li>
+                    <li>Naver Map & Pikmin Bloom 更新完畢</li>
+                    <li>SES 電子入境 & 醫美預約截圖</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- 區塊二：每日行程 -->
+        <section id="itinerary" class="tab-content space-y-8">
+            <div class="relative pl-8 timeline-line">
+                <div class="absolute left-0 top-0 w-4 h-4 bg-rose-400 rounded-full border-4 border-white shadow-md z-10"></div>
+                <h3 class="font-bold text-slate-900">5/18 (一) 龍山 check-in</h3>
+                <div class="bg-white p-4 rounded-2xl mt-3 shadow-sm border border-rose-50">
+                    <p class="text-sm text-slate-500 italic">21:30 抵達仁川 &rarr; 龍山 Novotel。便利商店宵夜，漢江邊種下第一朵花。</p>
+                </div>
+            </div>
+
+            <div class="relative pl-8 timeline-line">
+                <div class="absolute left-0 top-0 w-4 h-4 bg-green-500 rounded-full border-4 border-white shadow-md z-10"></div>
+                <h3 class="font-bold text-slate-900">5/19 (二) 玫瑰與聖水</h3>
+                <div class="bg-white p-4 rounded-2xl mt-3 shadow-sm border border-rose-50 space-y-3">
+                    <div class="flex items-center gap-2">
+                        <span class="pikmin-badge text-[10px] px-2 py-0.5 rounded font-bold uppercase tracking-tighter">Pikmin Spot</span>
+                    </div>
+                    <p class="text-sm text-slate-700 font-medium">首爾林玫瑰園 & Seongsu 散步</p>
+                    <a href="https://maps.app.goo.gl/SeoulForestPark" class="text-xs text-blue-500 underline block">Google Maps &rarr;</a>
+                </div>
+            </div>
+
+            <div class="relative pl-8 timeline-line">
+                <div class="absolute left-0 top-0 w-4 h-4 bg-red-600 rounded-full border-4 border-white shadow-md z-10"></div>
+                <h3 class="font-bold text-slate-900">5/22 (五) 水原 Do 臉重點日</h3>
+                <div class="bg-white p-4 rounded-2xl mt-3 shadow-sm border border-rose-50 space-y-2">
+                    <span class="do-face-badge text-[10px] px-2 py-0.5 rounded font-bold uppercase">Medical Beauty</span>
+                    <p class="text-sm font-bold text-rose-600 italic">凡凡同步 Do 臉日</p>
+                    <p class="text-sm text-slate-500">入住 ibis Suwon，術後以恢復為主，不安排長距離行走。</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 區塊三：美食篩選 -->
+        <section id="food" class="tab-content space-y-4">
+            <div class="flex gap-2 mb-4 overflow-x-auto pb-2 no-scrollbar">
+                <button onclick="filterFood('must')" class="bg-rose-500 text-white px-5 py-1.5 rounded-full text-xs shrink-0 shadow-md">首爾必吃</button>
+                <button onclick="filterFood('cafe')" class="bg-white border border-rose-100 text-rose-400 px-5 py-1.5 rounded-full text-xs shrink-0">慢活咖啡</button>
+            </div>
+            <div id="foodList" class="space-y-4">
+                <div class="food-item bg-white p-5 rounded-3xl shadow-sm border border-rose-50" data-type="must">
+                    <div class="flex justify-between">
+                        <h4 class="font-bold">廣藏市場：生章魚/麻藥飯捲</h4>
+                        <a href="https://maps.app.goo.gl/GwangjangMarket" class="text-blue-500 text-xs underline">地圖</a>
+                    </div>
+                    <p class="text-xs text-slate-400 mt-2">Day 3 晚上，適合與凡凡一同前往</p>
+                </div>
+                <div class="food-item bg-white p-5 rounded-3xl shadow-sm border border-rose-50" data-type="cafe" style="display:none;">
+                    <h4 class="font-bold">益善洞：韓屋咖啡聚落</h4>
+                    <p class="text-xs text-slate-400 mt-2">適合穿韓服後的低體力休養行程</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 區塊四：住宿 -->
+        <section id="stays" class="tab-content space-y-4">
+            <div class="bg-white p-6 rounded-3xl shadow-sm border border-rose-50">
+                <h4 class="font-bold mb-4 text-slate-800 border-b border-rose-50 pb-2">Accor 刷房進度</h4>
+                <div class="space-y-6">
+                    <div class="flex justify-between items-center">
+                        <div>
+                            <p class="text-sm font-bold">Novotel Yongsan</p>
+                            <p class="text-[10px] text-slate-400 uppercase">May 18 - 22 (4N)</p>
+                        </div>
+                        <p class="text-sm font-bold text-rose-500">NT$ 13,263</p>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <div>
+                            <p class="text-sm font-bold">ibis Suwon</p>
+                            <p class="text-[10px] text-slate-400 uppercase">May 22 - 24 (2N)</p>
+                        </div>
+                        <p class="text-sm font-bold text-rose-500">NT$ 4,402</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        function showTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+            
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('text-rose-500', 'font-bold');
+                btn.classList.add('text-slate-400');
+            });
+            event.currentTarget.classList.add('text-rose-500', 'font-bold');
+            window.scrollTo(0,0);
+        }
+
+        function filterFood(type) {
+            document.querySelectorAll('.food-item').forEach(item => {
+                item.style.display = (item.dataset.type === type) ? 'block' : 'none';
+            });
+        }
+
+        const ctx = document.getElementById('costChart').getContext('2d');
+        new Chart(ctx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Novotel Yongsan', 'ibis Suwon', '其他開銷'],
+                datasets: [{
+                    data: [13263, 4402, 12000],
+                    backgroundColor: ['#fb7185', '#fda4af', '#f1f5f9'],
+                    borderWidth: 0,
+                    hoverOffset: 4
+                }]
+            },
+            options: {
+                plugins: { legend: { position: 'bottom', labels: { boxWidth: 10, font: { size: 10 } } } },
+                cutout: '70%'
+            }
+        });
+    </script>
+</body>
+</html>
